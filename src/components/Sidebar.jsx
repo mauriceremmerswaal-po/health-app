@@ -73,7 +73,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="flex-shrink-0 flex flex-col gap-6 p-5 border-r"
+      className="flex-shrink-0 flex flex-col gap-7 p-6 border-r"
       style={{
         width: '280px',
         background: '#0e1018',
@@ -99,17 +99,17 @@ export default function Sidebar() {
       </div>
 
       {/* Divider */}
-      <div className="h-px" style={{ background: '#1e2130' }} />
+      <div className="py-1"><div className="h-px" style={{ background: '#1e2130' }} /></div>
 
       {/* Vitals */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
           Vandaag
         </p>
-        <div className="space-y-3">
+        <div className="space-y-4">
           {vitals.map((v) => (
             <div key={v.label} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 mb-1">
                 <div className="w-1.5 h-1.5 rounded-full" style={{ background: v.color }} />
                 <span className="text-sm" style={{ color: '#64748b' }}>{v.label}</span>
               </div>
@@ -123,7 +123,7 @@ export default function Sidebar() {
       </div>
 
       {/* Divider */}
-      <div className="h-px" style={{ background: '#1e2130' }} />
+      <div className="py-1"><div className="h-px" style={{ background: '#1e2130' }} /></div>
 
       {/* HRV Sparkline */}
       <div>
@@ -154,14 +154,14 @@ export default function Sidebar() {
       </div>
 
       {/* Divider */}
-      <div className="h-px" style={{ background: '#1e2130' }} />
+      <div className="py-1"><div className="h-px" style={{ background: '#1e2130' }} /></div>
 
       {/* Quick stats */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
           Deze maand
         </p>
-        <div className="space-y-2">
+        <div className="space-y-3">
           {[
             { label: 'Workouts', value: data.workouts.filter((w) => w.date >= '2026-03-01').length },
             {

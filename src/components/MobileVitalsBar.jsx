@@ -46,7 +46,7 @@ export default function MobileVitalsBar() {
 
   return (
     <div
-      className="flex overflow-x-auto gap-3 px-4 py-3 border-b"
+      className="flex overflow-x-auto gap-4 px-4 py-3 border-b"
       style={{
         background: '#0e1018',
         borderColor: '#1e2130',

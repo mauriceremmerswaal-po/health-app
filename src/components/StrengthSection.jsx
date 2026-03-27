@@ -52,7 +52,7 @@ export default function StrengthSection() {
       <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
         Krachttraining
       </h2>
-      <div className="rounded-xl border p-5" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+      <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Stats */}
           <div>

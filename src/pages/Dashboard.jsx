@@ -71,13 +71,13 @@ export default function Dashboard() {
         </div>
 
         {/* MAIN CONTENT */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6" style={{ minWidth: 0 }}>
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8" style={{ minWidth: 0 }}>
           {/* Training Advice */}
           <TrainingAdvice />
 
           {/* Recent Workouts */}
           <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
               Recente Workouts
             </h2>
             <WorkoutList />
@@ -85,7 +85,7 @@ export default function Dashboard() {
 
           {/* Performance Charts */}
           <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
               Prestatiecharts
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -98,7 +98,7 @@ export default function Dashboard() {
 
           {/* Health Metrics Grid */}
           <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
               Gezondheidsmetrieken
             </h2>
             <MetricsGrid />

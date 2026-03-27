@@ -45,9 +45,9 @@ export default function HRVChart() {
     : null;
 
   return (
-    <div className="rounded-xl border p-4" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+    <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
       <div className="flex items-center justify-between mb-4">
-        <div>
+        <div className="mb-4">
           <h3 className="text-sm font-semibold" style={{ color: '#f1f5f9' }}>HRV Trend</h3>
           <p className="text-xs" style={{ color: '#64748b' }}>30 dagen · ms</p>
         </div>

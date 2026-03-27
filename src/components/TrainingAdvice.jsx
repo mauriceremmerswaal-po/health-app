@@ -43,7 +43,7 @@ export default function TrainingAdvice() {
       style={{ background: '#12151e', borderColor: '#1e2130' }}
     >
       {/* ── MOBILE layout ── */}
-      <div className="md:hidden space-y-4">
+      <div className="md:hidden space-y-5">
         {/* Top row: icon + badge + score + workout summary */}
         <div className="flex items-center gap-3">
           <div
@@ -78,7 +78,7 @@ export default function TrainingAdvice() {
 
         {/* Suggestion box */}
         <div
-          className="px-4 py-3 rounded-lg"
+          className="px-5 py-4 rounded-lg"
           style={{ background: `${advice.color}12`, border: `1px solid ${advice.color}25` }}
         >
           <p className="text-xs font-semibold" style={{ color: advice.color }}>Aanbevolen workout</p>
@@ -87,7 +87,7 @@ export default function TrainingAdvice() {
         </div>
 
         {/* Score bars 2-col */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <ScoreBar label="HRV score" value={m.hrvScore} max={40} color="#10b981" />
           <ScoreBar label="RHR score" value={m.rhrScore} max={30} color="#6366f1" />
           <ScoreBar label="Slaap score" value={m.sleepScore} max={20} color="#a855f7" />
@@ -156,14 +156,14 @@ export default function TrainingAdvice() {
             {advice.explanation}
           </p>
           <div
-            className="px-4 py-3 rounded-lg mb-4"
+            className="px-5 py-4 rounded-lg mb-4"
             style={{ background: `${advice.color}12`, border: `1px solid ${advice.color}25` }}
           >
             <p className="text-xs font-semibold" style={{ color: advice.color }}>Aanbevolen workout</p>
             <p className="text-sm font-medium mt-0.5" style={{ color: '#f1f5f9' }}>{advice.suggestion}</p>
             <p className="text-xs mt-0.5" style={{ color: '#64748b' }}>{advice.duration} &bull; {advice.zone}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             <ScoreBar label="HRV score" value={m.hrvScore} max={40} color="#10b981" />
             <ScoreBar label="RHR score" value={m.rhrScore} max={30} color="#6366f1" />
             <ScoreBar label="Slaap score" value={m.sleepScore} max={20} color="#a855f7" />

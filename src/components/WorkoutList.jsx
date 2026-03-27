@@ -51,7 +51,7 @@ export default function WorkoutList() {
   }
 
   return (
-    <div className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
+    <div className="flex gap-4 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
       {recent.map((w, i) => {
         const cfg = SPORT_CONFIG[w.name] || SPORT_CONFIG['Overige'];
         const Icon = cfg.icon;
@@ -60,7 +60,7 @@ export default function WorkoutList() {
         return (
           <div
             key={i}
-            className="flex-shrink-0 rounded-xl p-4 border card-hover"
+            className="flex-shrink-0 rounded-xl p-5 border card-hover"
             style={{
               background: '#12151e',
               borderColor: '#1e2130',
@@ -81,12 +81,12 @@ export default function WorkoutList() {
             </div>
 
             {/* Name */}
-            <p className="text-sm font-semibold mb-3 leading-tight" style={{ color: '#f1f5f9' }}>
+            <p className="text-sm font-semibold mb-4 leading-tight" style={{ color: '#f1f5f9' }}>
               {cfg.label}
             </p>
 
             {/* Stats */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex items-center gap-1.5">
                 <Timer size={11} style={{ color: '#64748b' }} />
                 <span className="text-xs" style={{ color: '#94a3b8' }}>{formatDuration(w.duration)}</span>

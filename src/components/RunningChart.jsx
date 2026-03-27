@@ -50,16 +50,16 @@ export default function RunningChart() {
 
   if (runs.length === 0) {
     return (
-      <div className="rounded-xl border p-4 flex items-center justify-center" style={{ background: '#12151e', borderColor: '#1e2130', height: '240px' }}>
+      <div className="rounded-xl border p-5 md:p-6 flex items-center justify-center" style={{ background: '#12151e', borderColor: '#1e2130', height: '240px' }}>
         <p className="text-sm" style={{ color: '#374151' }}>Geen hardloopdata</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border p-4" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+    <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
       <div className="flex items-center justify-between mb-4">
-        <div>
+        <div className="mb-4">
           <h3 className="text-sm font-semibold" style={{ color: '#f1f5f9' }}>Hardloopprestaties</h3>
           <p className="text-xs" style={{ color: '#64748b' }}>Afstand (km) & tempo (min/km)</p>
         </div>

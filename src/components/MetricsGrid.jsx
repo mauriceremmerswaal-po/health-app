@@ -63,15 +63,15 @@ function StatusBadge({ value, thresholds, labels, colors, suffix = '' }) {
 function MetricCard({ title, value, suffix, color, sparkData, trend, badge, secondary }) {
   return (
     <div
-      className="rounded-xl border p-4 card-hover"
+      className="rounded-xl border p-5 card-hover"
       style={{ background: '#12151e', borderColor: '#1e2130' }}
     >
       <div className="flex items-start justify-between mb-2">
-        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#64748b' }}>{title}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: '#64748b' }}>{title}</p>
         {badge}
       </div>
 
-      <div className="flex items-baseline gap-1 mb-1">
+      <div className="flex items-baseline gap-1 mb-3">
         <span className="text-2xl font-black" style={{ color }}>{value ?? '—'}</span>
         {value && <span className="text-sm" style={{ color: '#374151' }}>{suffix}</span>}
       </div>
