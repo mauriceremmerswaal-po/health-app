@@ -13,7 +13,6 @@ import StrengthSection from '../components/StrengthSection';
 import SwimmingSection from '../components/SwimmingSection';
 import MobileVitalsBar from '../components/MobileVitalsBar';
 import PersonalRecords from '../components/PersonalRecords';
-import TrainingCalendar from '../components/TrainingCalendar';
 import WeightChart from '../components/WeightChart';
 import RouteMap from '../components/RouteMap';
 import WeeklySummary from '../components/WeeklySummary';
@@ -120,14 +119,6 @@ export default function Dashboard() {
               Persoonlijke Records
             </h2>
             <PersonalRecords />
-          </section>
-
-          {/* Training Calendar */}
-          <section>
-            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
-              Trainingskalender
-            </h2>
-            <TrainingCalendar />
           </section>
 
           {/* Recent Workouts */}

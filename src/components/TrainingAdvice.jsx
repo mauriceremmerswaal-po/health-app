@@ -39,7 +39,7 @@ export default function TrainingAdvice() {
 
   return (
     <div
-      className="rounded-xl border p-4 md:p-5 animate-fade-in"
+      className="rounded-xl border p-6 md:p-7 animate-fade-in"
       style={{ background: '#12151e', borderColor: '#1e2130' }}
     >
       {/* ── MOBILE layout ── */}

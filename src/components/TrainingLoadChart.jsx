@@ -63,7 +63,7 @@ export default function TrainingLoadChart() {
   });
 
   return (
-    <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+    <div className="rounded-xl border p-6 md:p-7" style={{ background: '#12151e', borderColor: '#1e2130' }}>
       <div className="flex items-center justify-between mb-4">
         <div className="mb-4">
           <h3 className="text-sm font-semibold" style={{ color: '#f1f5f9' }}>Trainingsbelasting</h3>

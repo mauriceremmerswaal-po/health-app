@@ -121,7 +121,7 @@ export default function WeeklySummary() {
 
   return (
     <div
-      className="rounded-xl border p-5 md:p-6"
+      className="rounded-xl border p-6 md:p-7"
       style={{ background: '#12151e', borderColor: '#1e2130' }}
     >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

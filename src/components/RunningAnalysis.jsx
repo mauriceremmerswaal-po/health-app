@@ -80,7 +80,7 @@ export default function RunningAnalysis() {
       <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
         Hardloopanalyse
       </h2>
-      <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+      <div className="rounded-xl border p-6 md:p-7" style={{ background: '#12151e', borderColor: '#1e2130' }}>
         {/* Top stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           {[

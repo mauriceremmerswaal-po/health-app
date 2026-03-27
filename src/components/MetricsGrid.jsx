@@ -63,7 +63,7 @@ function StatusBadge({ value, thresholds, labels, colors, suffix = '' }) {
 function MetricCard({ title, value, suffix, color, sparkData, trend, badge, secondary }) {
   return (
     <div
-      className="rounded-xl border p-5 card-hover"
+      className="rounded-xl border p-6 card-hover"
       style={{ background: '#12151e', borderColor: '#1e2130' }}
     >
       <div className="flex items-start justify-between mb-2">

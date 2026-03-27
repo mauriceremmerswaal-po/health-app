@@ -19,7 +19,7 @@ export default function SwimmingSection() {
       <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
         Zwemmen
       </h2>
-      <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+      <div className="rounded-xl border p-6 md:p-7" style={{ background: '#12151e', borderColor: '#1e2130' }}>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
           {[
             { label: 'Totale sessies', value: sessions.length, color: '#06b6d4' },

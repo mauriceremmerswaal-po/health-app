@@ -26,7 +26,7 @@ export default function WeightChart() {
   if (raw.length < 2) {
     return (
       <div
-        className="rounded-xl border p-5 md:p-6 flex items-center justify-center"
+        className="rounded-xl border p-6 md:p-7 flex items-center justify-center"
         style={{ background: '#12151e', borderColor: '#1e2130', minHeight: '240px' }}
       >
         <p className="text-sm" style={{ color: '#374151' }}>
@@ -47,7 +47,7 @@ export default function WeightChart() {
   const latest = raw[raw.length - 1];
 
   return (
-    <div className="rounded-xl border p-5 md:p-6" style={{ background: '#12151e', borderColor: '#1e2130' }}>
+    <div className="rounded-xl border p-6 md:p-7" style={{ background: '#12151e', borderColor: '#1e2130' }}>
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-sm font-semibold" style={{ color: '#f1f5f9' }}>Gewicht</h3>
