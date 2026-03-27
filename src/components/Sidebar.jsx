@@ -73,9 +73,10 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="flex-shrink-0 flex flex-col gap-7 p-6 border-r"
+      className="flex-shrink-0 flex flex-col gap-7 border-r"
       style={{
-        width: '280px',
+        width: '290px',
+        padding: '24px 28px 24px 24px',
         background: '#0e1018',
         borderColor: '#1e2130',
         position: 'sticky',

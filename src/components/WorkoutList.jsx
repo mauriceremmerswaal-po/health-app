@@ -60,13 +60,14 @@ export default function WorkoutList() {
         return (
           <div
             key={i}
-            className="flex-shrink-0 rounded-xl p-5 border card-hover"
+            className="flex-shrink-0 rounded-xl border card-hover"
             style={{
               background: '#12151e',
               borderColor: '#1e2130',
-              width: '180px',
+              width: '195px',
               borderLeftWidth: '3px',
               borderLeftColor: cfg.color,
+              padding: '18px 18px 18px 20px',
             }}
           >
             {/* Header */}
