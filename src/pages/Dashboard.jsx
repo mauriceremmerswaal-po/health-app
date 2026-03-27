@@ -12,6 +12,11 @@ import RunningAnalysis from '../components/RunningAnalysis';
 import StrengthSection from '../components/StrengthSection';
 import SwimmingSection from '../components/SwimmingSection';
 import MobileVitalsBar from '../components/MobileVitalsBar';
+import PersonalRecords from '../components/PersonalRecords';
+import TrainingCalendar from '../components/TrainingCalendar';
+import WeightChart from '../components/WeightChart';
+import RouteMap from '../components/RouteMap';
+import WeeklySummary from '../components/WeeklySummary';
 
 function formatDate() {
   return new Intl.DateTimeFormat('nl-NL', {
@@ -19,7 +24,7 @@ function formatDate() {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  }).format(new Date('2026-03-27'));
+  }).format(new Date());
 }
 
 export default function Dashboard() {
@@ -35,6 +40,16 @@ export default function Dashboard() {
       </div>
     );
   }
+
+  // HRV alert calculation
+  const todayHRV = data.hrv[data.hrv.length - 1]?.value;
+  const avg7 = data.hrv.length >= 8
+    ? data.hrv.slice(-8, -1).reduce((s, e) => s + e.value, 0) / 7
+    : null;
+  const showHRVAlert = todayHRV && avg7 && todayHRV < avg7 * 0.9;
+  const hrvDropPct = showHRVAlert
+    ? Math.round((1 - todayHRV / avg7) * 100)
+    : 0;
 
   return (
     <div className="flex flex-col min-h-screen" style={{ background: '#0a0b0f' }}>
@@ -58,6 +73,22 @@ export default function Dashboard() {
         <ImportButton />
       </header>
 
+      {/* HRV ALERT BANNER */}
+      {showHRVAlert && (
+        <div
+          className="flex items-center gap-3 px-4 md:px-6 py-3 border-b"
+          style={{ background: '#1a0505', borderColor: '#7f1d1d' }}
+        >
+          <span className="text-base flex-shrink-0">⚠️</span>
+          <p className="text-sm" style={{ color: '#fca5a5' }}>
+            <span className="font-semibold">HRV vandaag ({Math.round(todayHRV)}ms)</span>
+            {' '}ligt{' '}
+            <span className="font-semibold">{hrvDropPct}%</span>
+            {' '}onder je 7-daags gemiddelde ({Math.round(avg7)}ms) — overweeg een rustdag.
+          </p>
+        </div>
+      )}
+
       {/* MOBILE VITALS BAR — only on small screens */}
       <div className="block md:hidden">
         <MobileVitalsBar />
@@ -74,6 +105,30 @@ export default function Dashboard() {
         <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 md:space-y-8" style={{ minWidth: 0 }}>
           {/* Training Advice */}
           <TrainingAdvice />
+
+          {/* Weekly Summary */}
+          <section>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
+              Week Samenvatting
+            </h2>
+            <WeeklySummary />
+          </section>
+
+          {/* Personal Records */}
+          <section>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
+              Persoonlijke Records
+            </h2>
+            <PersonalRecords />
+          </section>
+
+          {/* Training Calendar */}
+          <section>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
+              Trainingskalender
+            </h2>
+            <TrainingCalendar />
+          </section>
 
           {/* Recent Workouts */}
           <section>
@@ -93,7 +148,16 @@ export default function Dashboard() {
               <TrainingLoadChart />
               <RunningChart />
               <RHRChart />
+              {data.weight && data.weight.length > 1 && <WeightChart />}
             </div>
+          </section>
+
+          {/* Route Map */}
+          <section>
+            <h2 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: '#64748b' }}>
+              Hardloooproutes
+            </h2>
+            <RouteMap />
           </section>
 
           {/* Health Metrics Grid */}

@@ -42,7 +42,7 @@ function pace(distance, durationMin) {
 
 export default function WorkoutList() {
   const { data } = useHealth();
-  const recent = data.workouts.slice(0, 10);
+  const recent = data.workouts.filter((w) => w.duration >= 5).slice(0, 10);
 
   if (recent.length === 0) {
     return (
