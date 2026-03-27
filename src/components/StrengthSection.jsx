@@ -53,7 +53,7 @@ export default function StrengthSection() {
         Krachttraining
       </h2>
       <div className="rounded-xl border p-5" style={{ background: '#12151e', borderColor: '#1e2130' }}>
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Stats */}
           <div>
             <div className="grid grid-cols-2 gap-4 mb-4">

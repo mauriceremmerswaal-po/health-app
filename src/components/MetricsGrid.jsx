@@ -118,7 +118,7 @@ export default function MetricsGrid() {
   const prevWeight = weight.length > 1 ? weight[weight.length - 2].value : null;
 
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
       <MetricCard
         title="HRV"
         value={latestHRV}

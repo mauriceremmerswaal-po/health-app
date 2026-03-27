@@ -11,6 +11,7 @@ import MetricsGrid from '../components/MetricsGrid';
 import RunningAnalysis from '../components/RunningAnalysis';
 import StrengthSection from '../components/StrengthSection';
 import SwimmingSection from '../components/SwimmingSection';
+import MobileVitalsBar from '../components/MobileVitalsBar';
 
 function formatDate() {
   return new Intl.DateTimeFormat('nl-NL', {
@@ -36,19 +37,19 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen" style={{ background: '#0a0b0f', minWidth: '1024px' }}>
+    <div className="flex flex-col min-h-screen" style={{ background: '#0a0b0f' }}>
       {/* TOP HEADER */}
       <header
-        className="flex items-center justify-between px-6 py-4 border-b sticky top-0 z-50"
+        className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 border-b sticky top-0 z-50"
         style={{ background: '#0e1018', borderColor: '#1e2130' }}
       >
         <div>
-          <h1 className="text-lg font-bold" style={{ color: '#f1f5f9' }}>
+          <h1 className="text-base md:text-lg font-bold" style={{ color: '#f1f5f9' }}>
             Maurice's Health Hub
           </h1>
           <p className="text-xs" style={{ color: '#64748b' }}>Dashboard</p>
         </div>
-        <div className="text-center">
+        <div className="hidden sm:block text-center">
           <p className="text-sm font-medium capitalize" style={{ color: '#f1f5f9' }}>
             {formatDate()}
           </p>
@@ -57,13 +58,20 @@ export default function Dashboard() {
         <ImportButton />
       </header>
 
+      {/* MOBILE VITALS BAR — only on small screens */}
+      <div className="block md:hidden">
+        <MobileVitalsBar />
+      </div>
+
       {/* BODY: sidebar + main */}
       <div className="flex flex-1">
-        {/* SIDEBAR */}
-        <Sidebar />
+        {/* SIDEBAR — hidden on mobile */}
+        <div className="hidden md:block">
+          <Sidebar />
+        </div>
 
         {/* MAIN CONTENT */}
-        <main className="flex-1 overflow-y-auto p-6 space-y-6" style={{ minWidth: 0 }}>
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6" style={{ minWidth: 0 }}>
           {/* Training Advice */}
           <TrainingAdvice />
 
@@ -80,7 +88,7 @@ export default function Dashboard() {
             <h2 className="text-sm font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
               Prestatiecharts
             </h2>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <HRVChart />
               <TrainingLoadChart />
               <RunningChart />

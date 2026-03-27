@@ -20,7 +20,7 @@ export default function SwimmingSection() {
         Zwemmen
       </h2>
       <div className="rounded-xl border p-5" style={{ background: '#12151e', borderColor: '#1e2130' }}>
-        <div className="grid grid-cols-4 gap-4 mb-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
           {[
             { label: 'Totale sessies', value: sessions.length, color: '#06b6d4' },
             { label: 'Totale afstand', value: `${totalDist.toFixed(1)} km`, color: '#06b6d4' },

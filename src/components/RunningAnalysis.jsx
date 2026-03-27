@@ -82,7 +82,7 @@ export default function RunningAnalysis() {
       </h2>
       <div className="rounded-xl border p-5" style={{ background: '#12151e', borderColor: '#1e2130' }}>
         {/* Top stats */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           {[
             { label: 'Totale runs', value: runs.length, suffix: '', color: '#f97316' },
             { label: 'Totale afstand', value: totalKm.toFixed(0), suffix: ' km', color: '#f97316' },
@@ -108,7 +108,7 @@ export default function RunningAnalysis() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Pace chart */}
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: '#64748b' }}>
