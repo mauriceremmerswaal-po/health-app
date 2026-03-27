@@ -1,5 +1,5 @@
 /**
- * Exercise advice logic based on health metrics
+ * Exercise advice logic based on real HRV / RHR / Sleep / Load data
  */
 
 export const ADVICE_LEVELS = {
@@ -7,176 +7,168 @@ export const ADVICE_LEVELS = {
   LIGHT: 'licht',
   MODERATE: 'matig',
   HARD: 'intensief',
-}
+};
 
-export function getExerciseAdvice({ recovery, sleep, hrv, stress, load }) {
-  const recoveryPct = recovery ?? 61
-  const sleepPct = sleep ?? 92
-  const hrvVal = hrv ?? 48.6
-  const stressAvg = stress ?? 55
-  const loadPct = load ?? 67
+/**
+ * Compute training advice score (0-100) from parsed health data
+ * @param {object} param0  { hrv, rhr, sleep, workouts }
+ */
+export function computeAdvice({ hrv = [], rhr = [], sleep = [], workouts = [] }) {
+  // Latest values
+  const todayHRV = hrv.length > 0 ? hrv[hrv.length - 1].value : null;
+  const avg7HRV =
+    hrv.length >= 7
+      ? hrv.slice(-7).reduce((s, e) => s + e.value, 0) / 7
+      : hrv.length > 0
+      ? hrv.reduce((s, e) => s + e.value, 0) / hrv.length
+      : null;
 
-  // Determine level
-  let level
-  let score = recoveryPct
+  const todayRHR = rhr.length > 0 ? rhr[rhr.length - 1].value : null;
+  const avg7RHR =
+    rhr.length >= 7
+      ? rhr.slice(-7).reduce((s, e) => s + e.value, 0) / 7
+      : rhr.length > 0
+      ? rhr.reduce((s, e) => s + e.value, 0) / rhr.length
+      : null;
 
-  // Adjust score based on other factors
-  if (sleepPct < 70) score -= 15
-  else if (sleepPct > 85) score += 5
+  const lastSleep = sleep.length > 0 ? sleep[sleep.length - 1].value : null;
 
-  if (hrvVal < 30) score -= 20
-  else if (hrvVal > 60) score += 10
+  // Hard sessions in last 72h (running + strength = "hard")
+  const now = new Date('2026-03-27');
+  const cutoff = new Date(now);
+  cutoff.setDate(cutoff.getDate() - 3);
+  const hardNames = ['Buiten Rennen', 'Binnen Rennen', 'Traditionele Krachttraining'];
+  const recentHard = workouts.filter((w) => {
+    const d = new Date(w.date);
+    return d >= cutoff && d <= now && hardNames.includes(w.name);
+  }).length;
 
-  if (stressAvg > 70) score -= 15
-  else if (stressAvg < 30) score += 5
-
-  if (loadPct > 80) score -= 10
-
-  score = Math.max(0, Math.min(100, score))
-
-  if (score < 45) {
-    level = ADVICE_LEVELS.REST
-  } else if (score < 65) {
-    level = ADVICE_LEVELS.LIGHT
-  } else if (score < 80) {
-    level = ADVICE_LEVELS.MODERATE
-  } else {
-    level = ADVICE_LEVELS.HARD
+  // Score components
+  let hrvScore = 40;
+  if (todayHRV !== null && avg7HRV !== null && avg7HRV > 0) {
+    hrvScore = Math.min(40, (todayHRV / avg7HRV) * 40);
   }
 
-  return buildAdvice(level, { recoveryPct, sleepPct, hrvVal, stressAvg, loadPct, score })
+  let rhrScore = 30;
+  if (todayRHR !== null && avg7RHR !== null && todayRHR > 0) {
+    rhrScore = Math.min(30, (avg7RHR / todayRHR) * 30);
+  }
+
+  let sleepScore = 20;
+  if (lastSleep !== null) {
+    sleepScore = Math.min(20, (lastSleep / 8) * 20);
+  }
+
+  const loadScore = Math.max(0, 10 - recentHard * 4);
+
+  const total = Math.round(hrvScore + rhrScore + sleepScore + loadScore);
+
+  let level;
+  if (total < 40) level = ADVICE_LEVELS.REST;
+  else if (total < 60) level = ADVICE_LEVELS.LIGHT;
+  else if (total < 75) level = ADVICE_LEVELS.MODERATE;
+  else level = ADVICE_LEVELS.HARD;
+
+  return buildAdvice(level, {
+    score: total,
+    todayHRV,
+    avg7HRV,
+    todayRHR,
+    avg7RHR,
+    lastSleep,
+    recentHard,
+    hrvScore: Math.round(hrvScore),
+    rhrScore: Math.round(rhrScore),
+    sleepScore: Math.round(sleepScore),
+    loadScore,
+  });
+}
+
+function buildExplanation(level, m) {
+  const { todayHRV, avg7HRV, todayRHR, lastSleep, recentHard } = m;
+  const hrvStr = todayHRV ? `HRV ${todayHRV.toFixed(0)} ms` : '';
+  const avgHrvStr = avg7HRV ? `(gem. ${avg7HRV.toFixed(0)})` : '';
+  const rhrStr = todayRHR ? `RHR ${todayRHR} bpm` : '';
+  const sleepStr = lastSleep ? `${lastSleep.toFixed(1)} uur slaap` : '';
+
+  if (level === ADVICE_LEVELS.REST) {
+    return `Je lichaam vraagt om rust. ${hrvStr} ${avgHrvStr}${rhrStr ? `, ${rhrStr}` : ''}${sleepStr ? ` en ${sleepStr}` : ''} wijzen op verminderd herstel.${recentHard > 1 ? ` Bovendien had je ${recentHard} zware sessies de afgelopen 72 uur.` : ''}`;
+  }
+  if (level === ADVICE_LEVELS.LIGHT) {
+    return `Herstel is matig. ${hrvStr} ${avgHrvStr}${rhrStr ? `, ${rhrStr}` : ''}${sleepStr ? ` — ${sleepStr}` : ''}. Lichte activiteit stimuleert het herstel zonder extra stress.`;
+  }
+  if (level === ADVICE_LEVELS.MODERATE) {
+    return `Goed herstel vandaag. ${hrvStr} ${avgHrvStr}${rhrStr ? `, ${rhrStr}` : ''}${sleepStr ? ` en ${sleepStr}` : ''} — je lichaam is klaar voor een solide training.`;
+  }
+  return `Uitstekend herstel! ${hrvStr} ${avgHrvStr}${rhrStr ? `, ${rhrStr}` : ''}${sleepStr ? ` en ${sleepStr}` : ''} — optimaal moment voor een intensieve sessie.`;
 }
 
 function buildAdvice(level, metrics) {
   const adviceMap = {
     [ADVICE_LEVELS.REST]: {
-      title: 'Rustdag aanbevolen',
-      emoji: '😴',
+      label: 'RUST',
       color: '#ef4444',
-      bgColor: '#fef2f2',
-      borderColor: '#fecaca',
-      duration: '0 min',
-      intensity: 'Geen training',
-      activities: ['Wandelen (15-20 min)', 'Lichte stretching', 'Meditatie / ademhaling', 'Vroeg naar bed gaan'],
-      explanation:
-        'Je herstelwaarden zijn laag. Je lichaam heeft rust nodig om te herstellen en sterker te worden. Forceer geen training vandaag.',
+      bgGradient: 'from-red-950/40 to-red-900/10',
+      borderColor: 'border-red-900/50',
+      duration: '0–20 min',
+      zone: 'Zone 1 (<50% HRmax)',
+      suggestion: 'Wandeling of lichte stretching',
       tips: [
-        'Drink voldoende water (2-3 liter)',
-        'Eet voedingsrijke maaltijden',
-        'Probeer 8+ uur te slapen',
-        'Vermijd alcohol en cafeïne in de avond',
+        'Drink minimaal 2–3 liter water',
+        'Ga vroeg naar bed, richt op 8+ uur',
+        'Eet voedingsrijke maaltijden met eiwitten',
       ],
     },
     [ADVICE_LEVELS.LIGHT]: {
-      title: 'Lichte activiteit',
-      emoji: '🚶',
-      color: '#f97316',
-      bgColor: '#fff7ed',
-      borderColor: '#fed7aa',
-      duration: '30-45 min',
-      intensity: 'Zone 1-2 (50-65% HRmax)',
-      activities: ['Wandelen of licht fietsen', 'Yoga of Pilates', 'Zwemmen (rustig tempo)', 'Mobiliteitswerk'],
-      explanation:
-        'Je herstel is matig. Lichte beweging is goed voor de doorbloeding en actief herstel, maar houd de intensiteit laag.',
+      label: 'LICHT',
+      color: '#eab308',
+      bgGradient: 'from-yellow-950/40 to-yellow-900/10',
+      borderColor: 'border-yellow-900/50',
+      duration: '30–45 min',
+      zone: 'Zone 1–2 (50–65% HRmax)',
+      suggestion: 'Rustig fietsen, yoga of zwemmen',
       tips: [
-        'Houd je hartslag onder 130 bpm',
-        'Stop als je je vermoeid voelt',
-        'Focus op techniek en mobiliteit',
-        'Neem extra rustpauzes',
+        'Houd hartslag onder 130 bpm',
+        'Focus op mobiliteit en techniek',
+        'Plan morgen een lichtere dag als je zwaar traint',
       ],
     },
     [ADVICE_LEVELS.MODERATE]: {
-      title: 'Matige training',
-      emoji: '🏃',
-      color: '#3b82f6',
-      bgColor: '#eff6ff',
-      borderColor: '#bfdbfe',
-      duration: '45-60 min',
-      intensity: 'Zone 2-3 (65-80% HRmax)',
-      activities: ['Duurloop of fietsen', 'Krachttraining (normaal volume)', 'Groepslessen (spinning, crossfit-licht)', 'Intervallen (kort)'],
-      explanation:
-        'Je herstel is goed. Een reguliere matige training is prima. Je kunt iets pushen maar ga niet over je limiet.',
+      label: 'MATIG',
+      color: '#10b981',
+      bgGradient: 'from-emerald-950/40 to-emerald-900/10',
+      borderColor: 'border-emerald-900/50',
+      duration: '45–60 min',
+      zone: 'Zone 2–3 (65–80% HRmax)',
+      suggestion: 'Duurloop, krachttraining of fietsen',
       tips: [
-        'Warm goed op (10-15 min)',
-        'Luister naar je lichaam',
-        'Zorg voor goede voeding rondom de training',
-        'Cool-down en stretching zijn belangrijk',
+        'Warm goed op (10–15 min)',
+        'Luister naar je lichaam tijdens de sessie',
+        'Cool-down en stretching zijn essentieel',
       ],
     },
     [ADVICE_LEVELS.HARD]: {
-      title: 'Intensieve training',
-      emoji: '💪',
-      color: '#10b981',
-      bgColor: '#f0fdf4',
-      borderColor: '#bbf7d0',
-      duration: '60-90 min',
-      intensity: 'Zone 3-5 (75-95% HRmax)',
-      activities: ['Intervaltraining (HIIT)', 'Zware krachttraining', 'Wedstrijd of tempo-run', 'Cross-training intensief'],
-      explanation:
-        'Je herstel is uitstekend! Dit is een prima moment voor een intensieve training. Benut deze dag optimaal.',
+      label: 'INTENSIEF',
+      color: '#6366f1',
+      bgGradient: 'from-indigo-950/40 to-indigo-900/10',
+      borderColor: 'border-indigo-900/50',
+      duration: '60–90 min',
+      zone: 'Zone 3–5 (75–95% HRmax)',
+      suggestion: 'Intervaltraining, tempoloop of zware kracht',
       tips: [
+        'Eet voldoende koolhydraten voor de training',
         'Push jezelf maar blijf gecontroleerd',
-        'Eet goed voor de training (koolhydraten)',
-        'Zorg voor goede hydratatie',
-        'Plan morgen een lichtere dag',
+        'Plan morgen een hersteldag',
       ],
     },
-  }
+  };
 
-  const advice = adviceMap[level]
+  const a = adviceMap[level];
   return {
-    ...advice,
+    ...a,
     level,
     score: metrics.score,
+    explanation: buildExplanation(level, metrics),
     metrics,
-  }
-}
-
-export function getWeeklyPlan(currentAdvice) {
-  const plans = {
-    [ADVICE_LEVELS.REST]: [
-      { day: 'Ma', label: 'Rust', color: '#ef4444', active: false },
-      { day: 'Di', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Wo', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Do', label: 'Rust', color: '#ef4444', active: false },
-      { day: 'Vr', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Za', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Zo', label: 'Rust', color: '#ef4444', active: false },
-    ],
-    [ADVICE_LEVELS.LIGHT]: [
-      { day: 'Ma', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Di', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Wo', label: 'Rust', color: '#ef4444', active: false },
-      { day: 'Do', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Vr', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Za', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Zo', label: 'Rust', color: '#ef4444', active: false },
-    ],
-    [ADVICE_LEVELS.MODERATE]: [
-      { day: 'Ma', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Di', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Wo', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Do', label: 'Rust', color: '#ef4444', active: false },
-      { day: 'Vr', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Za', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Zo', label: 'Rust', color: '#ef4444', active: false },
-    ],
-    [ADVICE_LEVELS.HARD]: [
-      { day: 'Ma', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Di', label: 'Licht', color: '#f97316', active: false },
-      { day: 'Wo', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Do', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Vr', label: 'Intensief', color: '#10b981', active: false },
-      { day: 'Za', label: 'Matig', color: '#3b82f6', active: false },
-      { day: 'Zo', label: 'Rust', color: '#ef4444', active: false },
-    ],
-  }
-
-  // Mark today (Friday index = 4 in 0-based week starting Monday)
-  const todayIndex = new Date().getDay()
-  // Convert Sunday=0 to index where Monday=0
-  const adjustedIndex = todayIndex === 0 ? 6 : todayIndex - 1
-
-  const plan = plans[currentAdvice.level] || plans[ADVICE_LEVELS.MODERATE]
-  return plan.map((item, i) => ({ ...item, active: i === adjustedIndex }))
+  };
 }

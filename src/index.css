@@ -1,76 +1,113 @@
 @import "tailwindcss";
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+:root {
+  --bg: #0a0b0f;
+  --card: #12151e;
+  --border: #1e2130;
+  --sidebar: #0e1018;
+  --text-primary: #f1f5f9;
+  --text-secondary: #64748b;
+  --text-muted: #374151;
+  --accent: #6366f1;
+  --orange: #f97316;
+  --purple: #a855f7;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --red: #ef4444;
+  --yellow: #eab308;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-  background-color: #f0f2f5;
+  background-color: var(--bg);
+  color: var(--text-primary);
   min-height: 100vh;
+  min-width: 1024px;
 }
 
 #root {
-  display: flex;
-  justify-content: center;
   min-height: 100vh;
+  background-color: var(--bg);
 }
 
-.app-container {
-  width: 100%;
-  max-width: 430px;
-  background-color: #f0f2f5;
-  min-height: 100vh;
-  position: relative;
-  padding-bottom: 80px;
-}
-
-/* Scrollbar styling */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 2px;
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
-/* Custom circular progress */
-.progress-ring__circle {
-  transition: stroke-dashoffset 0.5s ease-in-out;
-  transform: rotate(-90deg);
-  transform-origin: 50% 50%;
+/* Chart tooltip override */
+.recharts-tooltip-wrapper {
+  outline: none !important;
 }
 
-/* Smooth page transitions */
-.page-enter {
-  opacity: 0;
-  transform: translateY(8px);
-}
-.page-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 200ms, transform 200ms;
+.recharts-default-tooltip {
+  background: #1a1d2e !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
 }
 
-/* Battery bar animation */
+.recharts-tooltip-label {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  margin-bottom: 4px !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes pulse-glow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(99, 102, 241, 0.4); }
+  50% { opacity: 0.85; box-shadow: 0 0 24px rgba(99, 102, 241, 0.7); }
 }
 
-.battery-low {
-  animation: pulse-glow 2s ease-in-out infinite;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-/* Card hover effect */
-.metric-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease both;
 }
-.metric-card:active {
-  transform: scale(0.98);
+
+.card-hover {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.glow-accent {
+  animation: pulse-glow 3s ease-in-out infinite;
 }
